@@ -21,15 +21,16 @@ const getMainNav = (user) => [
     path:  "/notices",
     icon:  Bell,
   },
-  {
+   {
     label: "Clubs",
-    path:  "https://campus-os-1.onrender.com/?utm_source=chatgpt.com",
+    path:  "/community/clubs",
+    base:  "/community/clubs",
     icon:  Users,
-    external: true,
   },
   {
     label: "Events",
     path:  "/community/events",
+    base:  "/community/events",
     icon:  CalendarDays,
   },
   {

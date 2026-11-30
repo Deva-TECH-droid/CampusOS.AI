@@ -26,10 +26,13 @@ import chatbotRouter from './routes/chatbot.routes.js';
 import internalRouter from './routes/internal.routes.js';
 import feedbackRouter from './routes/feedback.routes.js';
 import competitiveRouter from './routes/competitive.routes.js';
+import { serveFrontend } from './middleware/serveFrontend.js';
 dotenv.config();
 
 const app = express();
 await connectDB();
+
+app.set('trust proxy', 1);
 
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 app.use(express.json());
@@ -60,6 +63,8 @@ app.use("/api/chatbot", chatbotRouter);
 app.use("/api/internal/chatbot", internalRouter); 
 app.use("/api/feedback", feedbackRouter); 
 app.use("/api/competitive", competitiveRouter);
+
+serveFrontend(app);
 
 app.use(errorMiddleware);
 
